@@ -14,7 +14,7 @@ Full plan, design system, motion plan and growth strategy are in **[PLAN.md](PLA
 | C03 | "Анхаар! Нохойтой" самбар |
 
 **H** = Гэр ахуй, **T** = Тоглоом, **C** = Захиалгат. Image files (`site/img/products/H01-…`) and FB posts (`marketing/posts/H01-…`) start with the code.
-Direct link to any product: `https://sodoo-tx.github.io/soq-nerj/#H02`. Customers can also type the code in the site's search box.
+Direct link to any product: `https://soq1.github.io/nerj/#H02`. Customers can also type the code in the site's search box.
 New product: give it the next free code in `products.js` (for example `H04`) and name its image `H04-<name>` in `tools/standardize.py`.
 
 ## Folder map
@@ -36,11 +36,11 @@ python -m http.server 5173 --directory site
 Open http://localhost:5173. Open http://localhost:5173/fb/templates.html for the post designer.
 
 ## Publish (GitHub Pages)
-Repo: https://github.com/sodoo-tx/soq-nerj
+Repo: https://github.com/SOQ1/nerj
 1. One-time: on GitHub open the repo, go to **Settings → Pages → Source**, and choose **GitHub Actions**.
 2. Every `git push` to `main` publishes `site/` automatically (`.github/workflows/pages.yml`).
-3. Live at **https://sodoo-tx.github.io/soq-nerj/**
-4. Product links for FB posts look like `https://sodoo-tx.github.io/soq-nerj/#H02`
+3. Live at **https://soq1.github.io/nerj/**
+4. Product links for FB posts look like `https://soq1.github.io/nerj/#H02`
 5. After you change CSS/JS, bump `?v=` in `site/index.html` so phones load the new version.
 
 ## Add a new product
