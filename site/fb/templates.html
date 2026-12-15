@@ -6,16 +6,16 @@
 <meta name="robots" content="noindex">
 <title>SOQ - Нэрж Гэр Ахуй — Facebook пост загвар</title>
 <style>
-@font-face{font-family:"Irina";src:url("../fonts/irina.woff2") format("woff2")}
-:root{--bg:#0a0a0a;--ink:#ece8e1;--muted:#7d7872;--accent:#d08a5e;--laser:#ff5a1f;--line:#262626;--d:"Irina";--b:"Irina"}
+@font-face{font-family:"IsoMN";src:url("../fonts/isocpeur-mn.woff2") format("woff2")}
+:root{--bg:#0a0a0a;--ink:#ece8e1;--muted:#7d7872;--accent:#d08a5e;--laser:#ff5a1f;--line:#262626;--d:"IsoMN";--b:"IsoMN"}
 *{box-sizing:border-box}
-body{margin:0;background:#050505;color:var(--ink);font-family:var(--b);letter-spacing:.01em}
+body{margin:0;background:#050505;color:var(--ink);font-family:var(--b);letter-spacing:.01em;text-transform:uppercase}
 /* ---- editor UI ---- */
 .ui{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
 .panel{padding:24px;border-right:1px solid #1c1c1c;display:flex;flex-direction:column;gap:16px;font-size:14px}
 .panel h1{font-family:var(--d);font-weight:400;font-size:22px;margin:0 0 6px}
 .panel label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.panel select,.panel input,.panel textarea{font:inherit;font-size:14px;text-transform:none;letter-spacing:0;background:#111;color:var(--ink);border:1px solid #2a2a2a;border-radius:6px;padding:9px}
+.panel select,.panel input,.panel textarea{font:inherit;font-size:14px;text-transform:uppercase;letter-spacing:0;background:#111;color:var(--ink);border:1px solid #2a2a2a;border-radius:6px;padding:9px}
 .panel .hint{color:var(--muted);font-size:12px;line-height:1.5}
 .panel code{color:var(--accent)}
 .stage{display:grid;place-items:center;padding:30px;overflow:hidden}
@@ -26,7 +26,7 @@ body.clean .stage{padding:0;display:block}
 body.clean .scaler{transform:none!important}
 
 /* ---- POST base ---- */
-.post{position:relative;width:1080px;height:1080px;background:var(--bg);overflow:hidden;font-family:var(--b)}
+.post{text-transform:uppercase;position:relative;width:1080px;height:1080px;background:var(--bg);overflow:hidden;font-family:var(--b)}
 .post.h1350{height:1350px}
 .post *{margin:0}
 .post .grain{position:absolute;inset:0;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -146,7 +146,7 @@ const ART = {
   knife:`<svg class="art" viewBox="0 0 220 120"><path d="M20 70c40-34 100-52 180-50-20 26-60 46-112 52z"/><path d="M88 72l-10 22c-4 8-14 12-24 10l-20-4c-8-2-10-10-4-16l18-18"/><circle cx="54" cy="88" r="9"/><path d="M70 60l40-10"/></svg>`,
   ger:`<svg class="art" viewBox="0 0 200 140"><path d="M30 70l70-40 70 40"/><path d="M30 70v50h140V70"/><path d="M88 34h24"/><path d="M88 120V88h24v32"/><path d="M30 90l20 10 20-10 20 10M110 100l20-10 20 10 20-10"/></svg>`
 };
-const FONTS = { irina:['"Irina"','"Irina"'] };
+const FONTS = { irina:['"IsoMN"','"IsoMN"'] };
 
 $("#p").innerHTML = D.products.map(p => `<option value="${p.id}">${p.code} · ${p.name}${p.status==="soon"?" (удахгүй)":""}</option>`).join("");
 ["t","s","f"].forEach(k => { if (q.get(k)) $("#"+k).value = q.get(k); });
@@ -158,7 +158,7 @@ const priceTxt = p => p.status==="soon" ? "Тун удахгүй" : p.price==nul
 const tagTxt = p => p.status==="soon" ? `<span class="tag tag-soon">Тун удахгүй</span>` :
   (p.customizable ? `<span class="tag tag-c">● Өөрчлөх боломжтой</span>` : `<span class="tag tag-s">Стандарт</span>`) + (p.price==null||p.negotiable ? `<span class="tag tag-n">Үнэ тохиролцоно</span>` : "");
 const foot = `<div class="foot"><div class="phone"><small>Захиалга · Утас</small>${C.phoneDisplay}</div><div class="site">${C.facebook ? C.facebook.replace(/^https?:\/\//,"") : C.brandLatin.toLowerCase()}<br>Таны хэмжээгээр</div></div>`;
-const head = (r) => { r = (r || "").replace(/^([HTC]\d\d)/, "<b>$1</b>"); return `<div class="grain"></div><div class="brand"><span style="color:var(--accent)">${C.brand}</span> <small style="font-family:var(--b);font-size:22px;letter-spacing:.04em;text-transform:none;color:var(--ink)">${C.brandSub}</small></div><div class="corner">${r}</div>`; };
+const head = (r) => { r = (r || "").replace(/^([HTC]\d\d)/, "<b>$1</b>"); return `<div class="grain"></div><div class="brand"><span style="color:var(--accent)">${C.brand}</span> <small style="font-family:var(--b);font-size:22px;letter-spacing:.04em;color:var(--ink)">${C.brandSub}</small></div><div class="corner">${r}</div>`; };
 
 function render() {
   const t = $("#t").value, s = $("#s").value, hl = $("#hl").value.trim();

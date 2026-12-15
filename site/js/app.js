@@ -72,6 +72,7 @@
       el.style.transitionDelay = Math.min(i, 5) * 60 + "ms";
       io ? io.observe(el) : el.classList.add("in");
     });
+    setTimeout(() => $$(".item", list).forEach(el => el.classList.add("in")), 1800); // never leave a card hidden
   }
   tabs.onclick = e => { const t = e.target.closest(".tab"); if (t) { search.value = ""; cat = null; showCat(t.dataset.cat); } };
 

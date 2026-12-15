@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 Thumbs.db
 desktop.ini
+
+# private source photos (personal items / reflection) - kept local only
+assets/src/photos/
+assets/src/cutouts/nerj_cut_shelf_5_00001_.png
+assets/src/cutouts/nerj_cut_shelf_5_clean.png

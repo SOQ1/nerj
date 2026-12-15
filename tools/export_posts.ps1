@@ -22,7 +22,7 @@ Start-Sleep -Seconds 2
 
 # template | PRODUCT CODE  (edit this list for your weekly posts)
 $jobs = @(
-  "spot|H01", "spot|H02",
+  "spot|H01", "spot|H02", "spot|H03",
   "cad|H02", "cad|H01",
   "ab|H02",
   "proc|C01", "proc|C02",

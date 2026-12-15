@@ -75,6 +75,27 @@ window.NERJ = {
         { label: "Өнгө", values: ["Зэс", "Хар мат", "Мөнгөлөг"] }
       ]
     },
+    {
+      code: "H03",
+      id: "wall-shelf",
+      cat: "home",
+      name: "Алчуурын хөндлөвчтэй хананы тавиур",
+      sub: "Wall shelf with towel bar · rose gold hairline",
+      price: null, negotiable: true,          // ← үнээ энд бичнэ: price: 85000, priceFrom: true, negotiable: false
+      customizable: true,
+      isNew: true,
+      status: "available",
+      img: "img/products/H03-shelf.webp",
+      cut: "img/products/H03-shelf-cut.webp",
+      gallery: ["img/products/H03-shelf-2.webp", "img/products/H03-shelf-3.webp"],
+      desc: "Шампунь, савангаа тавих тавиур, доор нь алчуурын хөндлөвч, хажуудаа хөвөн өлгөх 3 дэгээ. Дээд хавтан дээр нь цаас тавьж болно. 4 боолтоор бэхэлнэ.",
+      specs: { "Материал": "Зэвэрдэггүй ган", "Өнгөлгөө": "Rose gold, hairline (нарийн зураастай)", "Бэхэлгээ": "4 боолт" },
+      options: [
+        { label: "Урт", values: ["Стандарт", "Таны хэмжээгээр"] },
+        { label: "Дэгээ", values: ["3 дэгээ", "Дэгээгүй", "Хоёр талд"] },
+        { label: "Өнгө", values: ["Rose gold", "Хар мат", "Мөнгөлөг"] }
+      ]
+    },
 
     /* ---------------- ХҮҮХДИЙН ТОГЛООМ (удахгүй) ---------------- */
     {
